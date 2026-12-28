@@ -15,7 +15,7 @@ public class Account {
         return accountNumber;
     }
 
-    public void withDraw(double amount){
+    public void withdraw(double amount){
         if(amount<=0){
             System.out.println("amount should be positive");
             return;
