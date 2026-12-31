@@ -28,7 +28,7 @@ public class Main {
                 System.out.println("Account Number:");
                 int accountNumber = sc.nextInt();
                 System.out.println("Amount:");
-                int amount = sc.nextInt();
+                double amount = sc.nextInt();
                 Account acc = bank.findAccount(accountNumber);
                 if(acc == null){
                     System.out.println("Cannot Find Account");
@@ -39,7 +39,7 @@ public class Main {
                 System.out.println("Account Number:");
                 int accountNumber = sc.nextInt();
                 System.out.println("Amount:");
-                int amount = sc.nextInt();
+                double amount = sc.nextInt();
                 Account acc = bank.findAccount(accountNumber);
                 if (acc == null ){
                     System.out.println("Cannot Find Account");
