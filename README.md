@@ -1,6 +1,6 @@
 # Bank Management System
 
-A simple console-based Bank Management System developed using Java as part of an internship assignment.
+A simple console-based Bank Management System developed using Java.
 
 ## Features
 - Open a new bank account.
