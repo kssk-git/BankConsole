@@ -26,7 +26,8 @@ public class Account {
             return;
         }
             balance = balance-amount;
-            System.out.println("remained balance:"+balance);
+        System.out.println("Withdrawal successful. Remaining balance: " +
+                String.format("%.2f", balance));
     }
 
     public void deposit(double amount){
@@ -35,11 +36,14 @@ public class Account {
             return;
         }
         balance = balance+amount;
-        System.out.println("deposited balance:"+balance);
+        System.out.println("Deposit successful. Updated balance: " +
+                String.format("%.2f", balance));
 
     }
 
     public String toString(){
-        return " Account Number : " + accountNumber + " Holder Name : " + holderName + "  Balance : " + balance  ;
+        return " Account Number : " + accountNumber +
+                "| Holder Name : " + holderName +
+                "|  Balance : " + String.format("%.2f", balance) ;
     }
 }
