@@ -1,18 +1,34 @@
 package org.example;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 public class Account {
     private int accountNumber;
     private String holderName;
     private double balance;
-
+    private List<Transaction> transactions = new ArrayList<>();
     public Account(int accountNumber, String holderName) {
         this.accountNumber = accountNumber;
         this.holderName = holderName;
         this.balance=0;
     }
 
+    public String getHolderName() {
+        return holderName;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+
     public int getAccountNumber() {
         return accountNumber;
+    }
+
+    public List<Transaction> getTransactions() {
+        return Collections.unmodifiableList(transactions);
     }
 
     public void withdraw(double amount){
@@ -26,9 +42,11 @@ public class Account {
             return;
         }
             balance = balance-amount;
+        transactions.add(new Transaction(Transaction.Type.WITHDRAWAL , amount));
         System.out.println("Withdrawal successful. Remaining balance: " +
                 String.format("%.2f", balance));
     }
+
 
     public void deposit(double amount){
         if (amount<=0){
@@ -36,6 +54,7 @@ public class Account {
             return;
         }
         balance = balance+amount;
+        transactions.add(new Transaction(Transaction.Type.DEPOSIT,amount));
         System.out.println("Deposit successful. Updated balance: " +
                 String.format("%.2f", balance));
 
